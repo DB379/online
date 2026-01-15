@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_HOST=localhost
+      - DB_NAME=characters
+      - DB_USER=trinity
+      - DB_PASS=trinity
+    restart: unless-stopped
